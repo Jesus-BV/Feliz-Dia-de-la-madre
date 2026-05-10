@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  />
+  <title>Feliz Día</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: #ffffff;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 18px 40px;
+      text-align: center;
+    }
+
+    .gif {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .gif img {
+      width: 110%; /* incremento del 10% */
+      max-width: 420px;
+      height: auto;
+      object-fit: contain;
+      transition: opacity 0.5s ease;
+    }
+
+    h1 {
+      width: 100%;
+      font-weight: 400;
+      font-size: clamp(1.3rem, 4vw, 1.7rem);
+      line-height: 1.6;
+      color: #111;
+      margin: 0;
+      padding: 0 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+    }
+
+    h1.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ajustes móviles */
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px 16px 32px;
+      }
+
+      .gif img {
+        width: 110%;
+        max-width: none;
+      }
+
+      h1 {
+        font-size: 1.45rem;
+      }
+    }
+
+    /* Pantallas muy pequeñas */
+    @media (max-width: 360px) {
+      h1 {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="gif">
+      <img id="gifImage" src="" alt="gif" />
+    </div>
+
+    <h1 id="title"></h1>
+
+  </div>
+
+  <script>
+    const SCENARIO_DELAY = 4000;
+
+    const gif = document.getElementById('gifImage');
+    const title = document.getElementById('title');
+
+    const scenarios = [
+      {
+        gif: '1.png',
+        text: 'No eres solo una mamá.'
+      },
+      {
+        gif: '2.png',
+        text: 'Eres el lugar seguro de alguien; El hogar de alguien.'
+      },
+      {
+        gif: '3.png',
+        text: 'El mundo entero de alguien.'
+      },
+      {
+        gif: '4.png',
+        text: 'Feliz Día de la madre.'
+      }
+    ];
+
+    let current = 0;
+
+    function showScenario(index) {
+      title.classList.remove('show');
+
+      setTimeout(() => {
+        gif.src = scenarios[index].gif;
+        title.textContent = scenarios[index].text;
+        title.classList.add('show');
+      }, 200);
+    }
+
+    showScenario(current);
+
+    setInterval(() => {
+      current++;
+
+      if (current < scenarios.length) {
+        showScenario(current);
+      }
+    }, SCENARIO_DELAY);
+  </script>
+
+</body>
+</html>
